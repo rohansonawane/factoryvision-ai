@@ -1,0 +1,4 @@
+filename,category,anomaly_score,decision,is_anomalous,model,latency_ms,inspection_id
+break_cable.png,metal_nut,19.663025,REVIEW,True,padim,2.366,5f26ea35-5148-426c-8af6-f7b2dac71655
+good_metal_nut.png,metal_nut,3.903545,PASS,False,padim,0.680,a6284d64-5d16-430f-8616-71b974d1cb04
+scratch_metal_nut.png,metal_nut,13.330369,REVIEW,True,padim,0.646,84449733-8351-4e31-ac66-4763271ed9c7

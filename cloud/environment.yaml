@@ -1,0 +1,14 @@
+# Conda env sketch for a CUDA workstation — not installed on the M4 laptop.
+name: factoryvision-cuda
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pytorch
+  - pytorch-cuda=12.1
+  - pip
+  - pip:
+      - anomalib
+      - lightning

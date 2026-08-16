@@ -1,0 +1,10 @@
+.venv
+__pycache__
+.git
+dashboard/node_modules
+dashboard/.next
+data
+mlruns
+*.pyc
+.pytest_cache
+.mypy_cache

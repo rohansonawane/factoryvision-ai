@@ -1,0 +1,52 @@
+{
+  "device": "cpu",
+  "models": {
+    "autoencoder": {
+      "batch": 1,
+      "device": "cpu",
+      "image_size": 64,
+      "mean_ms": 0.36277366840901476,
+      "model_bytes": 164231,
+      "p50_ms": 0.34152100852224976,
+      "p95_ms": 0.492200153530575,
+      "repeats": 30
+    },
+    "padim": {
+      "batch": 1,
+      "device": "cpu",
+      "image_size": 64,
+      "mean_ms": 0.5686137970769778,
+      "model_bytes": 53976,
+      "p50_ms": 0.5491249903570861,
+      "p95_ms": 0.6666376561042852,
+      "repeats": 30
+    },
+    "patchcore": {
+      "batch": 1,
+      "device": "cpu",
+      "image_size": 64,
+      "mean_ms": 1.5028332990671818,
+      "model_bytes": 535070,
+      "p50_ms": 1.435124984709546,
+      "p95_ms": 1.827245506865438,
+      "repeats": 30
+    }
+  },
+  "onnx": {
+    "attempted": true,
+    "export": {
+      "bytes": 161454,
+      "ok": true,
+      "path": "artifacts/models/autoencoder.onnx"
+    },
+    "latency": {
+      "faster": "onnx",
+      "onnx_available": true,
+      "onnxruntime_cpu_ms": 0.1804,
+      "speedup_onnx_over_torch": 1.7525,
+      "torch_cpu_ms": 0.3162
+    }
+  },
+  "peak_rss_mb_process": 305.5,
+  "peak_rss_note": "Process RSS after benchmark loop (not isolated per model)."
+}

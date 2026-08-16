@@ -1,0 +1,235 @@
+{
+  "csv": "artifacts/model_comparison.csv",
+  "models": {
+    "autoencoder": {
+      "categories": {
+        "cable": {
+          "image": {
+            "auprc": 0.837202380952381,
+            "auroc": 0.78125,
+            "f1": 0.6666666666666666,
+            "n": 16,
+            "n_anomalous": 8,
+            "n_good": 8,
+            "precision": 0.5,
+            "recall": 1.0,
+            "threshold": 0.046328797936439514
+          },
+          "pixel": {
+            "n_pixels": 65536,
+            "n_positive_pixels": 536,
+            "pixel_auprc": 0.08204247510749092,
+            "pixel_auroc": 0.7869764638346729,
+            "pixel_f1": 0.1381011097410604,
+            "pixel_precision": 0.20363636363636364,
+            "pixel_recall": 0.1044776119402985,
+            "pixel_threshold": 0.2068747729063034
+          }
+        },
+        "metal_nut": {
+          "image": {
+            "auprc": 0.9935897435897435,
+            "auroc": 0.9930555555555555,
+            "f1": 0.9565217391304348,
+            "n": 24,
+            "n_anomalous": 12,
+            "n_good": 12,
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "threshold": 0.046328797936439514
+          },
+          "pixel": {
+            "n_pixels": 98304,
+            "n_positive_pixels": 926,
+            "pixel_auprc": 0.6047426183446137,
+            "pixel_auroc": 0.8684751772467622,
+            "pixel_f1": 0.6187228766274023,
+            "pixel_precision": 0.7263464337700145,
+            "pixel_recall": 0.5388768898488121,
+            "pixel_threshold": 0.2068747729063034
+          }
+        }
+      },
+      "image_threshold": 0.046328797936439514,
+      "model_bytes": 164231,
+      "overall": {
+        "image": {
+          "auprc": 0.7150726069924064,
+          "auroc": 0.7225,
+          "f1": 0.8085106382978723,
+          "n": 40,
+          "n_anomalous": 20,
+          "n_good": 20,
+          "precision": 0.7037037037037037,
+          "recall": 0.95,
+          "threshold": 0.046328797936439514
+        },
+        "pixel": {
+          "n_pixels": 163840,
+          "n_positive_pixels": 1462,
+          "pixel_auprc": 0.41752409208649893,
+          "pixel_auroc": 0.8504776537777057,
+          "pixel_f1": 0.45792079207920794,
+          "pixel_precision": 0.5769230769230769,
+          "pixel_recall": 0.3796169630642955,
+          "pixel_threshold": 0.2068747729063034
+        }
+      },
+      "pixel_threshold": 0.2068747729063034
+    },
+    "padim": {
+      "categories": {
+        "cable": {
+          "image": {
+            "auprc": 1.0,
+            "auroc": 1.0,
+            "f1": 1.0,
+            "n": 16,
+            "n_anomalous": 8,
+            "n_good": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "threshold": 9.684911727905273
+          },
+          "pixel": {
+            "n_pixels": 65536,
+            "n_positive_pixels": 536,
+            "pixel_auprc": 0.3938437534039166,
+            "pixel_auroc": 0.9756426521239954,
+            "pixel_f1": 0.46121372031662267,
+            "pixel_precision": 0.3215599705665931,
+            "pixel_recall": 0.8152985074626866,
+            "pixel_threshold": 8.599052429199219
+          }
+        },
+        "metal_nut": {
+          "image": {
+            "auprc": 1.0,
+            "auroc": 1.0,
+            "f1": 0.9090909090909091,
+            "n": 24,
+            "n_anomalous": 12,
+            "n_good": 12,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "threshold": 9.684911727905273
+          },
+          "pixel": {
+            "n_pixels": 98304,
+            "n_positive_pixels": 926,
+            "pixel_auprc": 0.3362202392896128,
+            "pixel_auroc": 0.9836796839037489,
+            "pixel_f1": 0.38592420726991494,
+            "pixel_precision": 0.3006024096385542,
+            "pixel_recall": 0.5388768898488121,
+            "pixel_threshold": 8.599052429199219
+          }
+        }
+      },
+      "image_threshold": 9.684911727905273,
+      "model_bytes": 53976,
+      "overall": {
+        "image": {
+          "auprc": 0.9875,
+          "auroc": 0.985,
+          "f1": 0.9473684210526315,
+          "n": 40,
+          "n_anomalous": 20,
+          "n_good": 20,
+          "precision": 1.0,
+          "recall": 0.9,
+          "threshold": 9.684911727905273
+        },
+        "pixel": {
+          "n_pixels": 163840,
+          "n_positive_pixels": 1462,
+          "pixel_auprc": 0.32583679881475025,
+          "pixel_auroc": 0.957068597635899,
+          "pixel_f1": 0.4177638919883955,
+          "pixel_precision": 0.3100364359059291,
+          "pixel_recall": 0.640218878248974,
+          "pixel_threshold": 8.599052429199219
+        }
+      },
+      "pixel_threshold": 8.599052429199219
+    },
+    "patchcore": {
+      "categories": {
+        "cable": {
+          "image": {
+            "auprc": 1.0,
+            "auroc": 1.0,
+            "f1": 1.0,
+            "n": 16,
+            "n_anomalous": 8,
+            "n_good": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "threshold": 1.050812005996704
+          },
+          "pixel": {
+            "n_pixels": 65536,
+            "n_positive_pixels": 536,
+            "pixel_auprc": 0.3271297964940318,
+            "pixel_auroc": 0.9891441446613088,
+            "pixel_f1": 0.4401588201928531,
+            "pixel_precision": 0.3162184189079055,
+            "pixel_recall": 0.7238805970149254,
+            "pixel_threshold": 0.837751030921936
+          }
+        },
+        "metal_nut": {
+          "image": {
+            "auprc": 1.0,
+            "auroc": 1.0,
+            "f1": 0.9090909090909091,
+            "n": 24,
+            "n_anomalous": 12,
+            "n_good": 12,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "threshold": 1.050812005996704
+          },
+          "pixel": {
+            "n_pixels": 98304,
+            "n_positive_pixels": 926,
+            "pixel_auprc": 0.45648239812295344,
+            "pixel_auroc": 0.9883372868136003,
+            "pixel_f1": 0.38368725868725867,
+            "pixel_precision": 0.24704785581106278,
+            "pixel_recall": 0.8585313174946004,
+            "pixel_threshold": 0.837751030921936
+          }
+        }
+      },
+      "image_threshold": 1.050812005996704,
+      "model_bytes": 535070,
+      "overall": {
+        "image": {
+          "auprc": 0.9870370370370369,
+          "auroc": 0.9824999999999999,
+          "f1": 0.9473684210526315,
+          "n": 40,
+          "n_anomalous": 20,
+          "n_good": 20,
+          "precision": 1.0,
+          "recall": 0.9,
+          "threshold": 1.050812005996704
+        },
+        "pixel": {
+          "n_pixels": 163840,
+          "n_positive_pixels": 1462,
+          "pixel_auprc": 0.39867909312245114,
+          "pixel_auroc": 0.9871532236033875,
+          "pixel_f1": 0.4005417301506687,
+          "pixel_precision": 0.26614173228346455,
+          "pixel_recall": 0.8091655266757866,
+          "pixel_threshold": 0.837751030921936
+        }
+      },
+      "pixel_threshold": 0.837751030921936
+    }
+  },
+  "split": "test",
+  "threshold_source": "validation only (see artifacts/thresholds.json)"
+}

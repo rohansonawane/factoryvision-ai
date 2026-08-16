@@ -1,0 +1,56 @@
+{
+  "device": "cpu",
+  "models": {
+    "autoencoder": {
+      "bytes": 164231,
+      "image": {
+        "procedure": "max_f1_on_validation_precision_recall_curve",
+        "threshold": 0.046328797936439514,
+        "val_f1": 0.8235294117647058,
+        "val_f1_from_curve": 0.8235294117647058
+      },
+      "path": "artifacts/models/autoencoder.pt",
+      "pixel": {
+        "procedure": "max_pixel_f1_on_validation",
+        "threshold": 0.2068747729063034,
+        "val_pixel_f1": 0.4131147540983607
+      }
+    },
+    "padim": {
+      "bytes": 53976,
+      "image": {
+        "procedure": "max_f1_on_validation_precision_recall_curve",
+        "threshold": 9.684911727905273,
+        "val_f1": 1.0,
+        "val_f1_from_curve": 1.0
+      },
+      "path": "artifacts/models/padim.npz",
+      "pixel": {
+        "procedure": "max_pixel_f1_on_validation",
+        "threshold": 8.599052429199219,
+        "val_pixel_f1": 0.41196978500871584
+      }
+    },
+    "patchcore": {
+      "bytes": 535070,
+      "image": {
+        "procedure": "max_f1_on_validation_precision_recall_curve",
+        "threshold": 1.050812005996704,
+        "val_f1": 0.9655172413793104,
+        "val_f1_from_curve": 0.9655172413793104
+      },
+      "path": "artifacts/models/patchcore.npz",
+      "pixel": {
+        "procedure": "max_pixel_f1_on_validation",
+        "threshold": 0.837751030921936,
+        "val_pixel_f1": 0.38421794269610143
+      }
+    }
+  },
+  "procedure": {
+    "image": "max_f1_on_validation_precision_recall_curve",
+    "note": "Thresholds are chosen on validation only. Test is untouched until evaluate.py.",
+    "pixel": "max_pixel_f1_on_validation",
+    "split": "val"
+  }
+}

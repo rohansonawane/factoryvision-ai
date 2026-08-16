@@ -1,0 +1,5 @@
+{
+  "benchmark_source": "artifacts/benchmark.json",
+  "final_model": "padim",
+  "metrics_source": "artifacts/metrics.json"
+}

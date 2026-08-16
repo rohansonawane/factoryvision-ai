@@ -1,0 +1,201 @@
+{
+  "categories": {
+    "cable": {
+      "defect_types": [
+        "break"
+      ],
+      "mask_availability": "pixel masks for anomalous samples only",
+      "splits": {
+        "test": {
+          "anomalous": 8,
+          "defect_counts": {
+            "break": 8
+          },
+          "good": 8
+        },
+        "train": {
+          "anomalous": 0,
+          "defect_counts": {},
+          "good": 24
+        },
+        "val": {
+          "anomalous": 6,
+          "defect_counts": {
+            "break": 6
+          },
+          "good": 6
+        }
+      }
+    },
+    "metal_nut": {
+      "defect_types": [
+        "hole",
+        "scratch"
+      ],
+      "mask_availability": "pixel masks for anomalous samples only",
+      "splits": {
+        "test": {
+          "anomalous": 12,
+          "defect_counts": {
+            "hole": 6,
+            "scratch": 6
+          },
+          "good": 12
+        },
+        "train": {
+          "anomalous": 0,
+          "defect_counts": {},
+          "good": 32
+        },
+        "val": {
+          "anomalous": 8,
+          "defect_counts": {
+            "hole": 4,
+            "scratch": 4
+          },
+          "good": 8
+        }
+      }
+    }
+  },
+  "checksums_sha256": {
+    "cable/test/break/test_break_000.png": "c331f95723e024d0c210bfc07d8c964386a6ee9eb349644f63859d2f69a8c31b",
+    "cable/test/break/test_break_001.png": "99af266e3f387e03e617c3dbbc5375b9830c422cbe22daa2e262ba7f239db711",
+    "cable/test/break/test_break_002.png": "ab9580538b0935f20c82b8b179ee130fca7575a9b3637435559e01c8c92e69f0",
+    "cable/test/break/test_break_003.png": "de4c0d145c0b12752fd745d4c5209198d6b465ac7f258b0744969e2c5b01782d",
+    "cable/test/break/test_break_004.png": "1a79af8bedecadfd75fa2b21146af06ccda2359a7ffcb72d0f88046ef3b0cceb",
+    "cable/test/break/test_break_005.png": "f6a3ad4054c53dbcaa68b762d6b2123510387d7de508dae2eb2421d75f707682",
+    "cable/test/break/test_break_006.png": "53b6ae271df461b58d6e70c8e13b7fdb129b3aa906b5cfa6653288729632f8f6",
+    "cable/test/break/test_break_007.png": "e0817d34e99798cd3db13f77532a8c025d7a9b181b5f2253177ecf602ac377c2",
+    "cable/test/good/test_good_000.png": "ed453f5f9c17c4d5efb4fcce65fa85ce1f5579d777983aa309c263bf2e003b34",
+    "cable/test/good/test_good_001.png": "70c4e630ed7daa35204ec0e3f35b24066364fa4d436ea0d50e45184ee1307f3d",
+    "cable/test/good/test_good_002.png": "0fd13d1a6caa79e7d33035b83b46d4460eee109578e24dbdcbab013c1401291b",
+    "cable/test/good/test_good_003.png": "24bc41fc9f90943d71941a4963950371959beb74bdbb78803c0a679039637021",
+    "cable/test/good/test_good_004.png": "385904251e78c1f045bea917d0a17e1844fba6d9d08a41fbb7f804dca5e2b5b8",
+    "cable/test/good/test_good_005.png": "3c1ccab97c6b0854bc1d41dfcdabe46b11940d51d682b5530cac89e958a45969",
+    "cable/test/good/test_good_006.png": "d905e532aa44fd507ef40d00a583d930eca040479683f1a84e1b966c52925857",
+    "cable/test/good/test_good_007.png": "641ad295500a8c28b9ed5895fce9ded40bca738883d519c5544b2d8db4afad96",
+    "cable/train/good/train_good_000.png": "b5a5bb1c543c02fad60e3dd451c097955ab0fae8b8c0432c10cf2fc8bd665fd7",
+    "cable/train/good/train_good_001.png": "8bc8a6d4b075d0fa1511668adf1abb5250ab19f345bb39b33cc014ec3b64bee8",
+    "cable/train/good/train_good_002.png": "c755b16276526e8a8817b3e6660e963de12d13face97d92c5da3c3d71db4af7f",
+    "cable/train/good/train_good_003.png": "f2242c94f50bd6c1f4d031cb29fd21e19fa0efa18908f4d1dd506a8c70e40abb",
+    "cable/train/good/train_good_004.png": "1d338c0f3f6de7c6c2c1f8e420633e3f854debd84b0fbc3789c14e8b92063c6f",
+    "cable/train/good/train_good_005.png": "322fc5fd2620a767421bcaefb3e0a04a8371dfa5de626ca63b4596556ed000c1",
+    "cable/train/good/train_good_006.png": "436ff3ebf525107932adeb7f4b743eb79442824b35e73f448b9793b0e54d1dbc",
+    "cable/train/good/train_good_007.png": "ab5d91e1dd1136d00a5044e0b51edc3aaf50c46e676244c7164b5014898e47b1",
+    "cable/train/good/train_good_008.png": "48c09f0ea41d642569a54ec06d892e397ed5d84a201cd9d14d70623991118932",
+    "cable/train/good/train_good_009.png": "04db651725fc13f4525069033ae0e3bbdd6cd19ed76b239a971d5a70d96e25d0",
+    "cable/train/good/train_good_010.png": "a019c3000d6b8ce0436d1052063d2b615ad9a95491016596492c48b6d0a6fea3",
+    "cable/train/good/train_good_011.png": "6732b70107260c0f8a46c12acacf570e69a01d2d55834440c4cb31ca0c2d2e76",
+    "cable/train/good/train_good_012.png": "f84591b582990aaba05458e405d182dcceba085f401e01e9a6f37705377ff921",
+    "cable/train/good/train_good_013.png": "275dcf3d32d68a7e522bad323df76423f52fe63dbcc023978ee4d48ad1355cef",
+    "cable/train/good/train_good_014.png": "5de07bea7f53ee897d47e68b46af8aebf0017944a74615516706df4460bb6613",
+    "cable/train/good/train_good_015.png": "4d3c589c164f82cbb5fd7f7020863941a3fc090b550477011748b6005cf424e1",
+    "cable/train/good/train_good_016.png": "9a516401b51f8f1dfae5287832634c0642f3fc41812ae836435a40cdca2eb5b7",
+    "cable/train/good/train_good_017.png": "66c63d27062eafe01edb5a98a40a6edd91838a45aa76a54f481e3d415b6b8cf2",
+    "cable/train/good/train_good_018.png": "160dc6b9bf6eb2076a7abe84c337cc1cf9825ceb40ca26e260a594736b4bd6b9",
+    "cable/train/good/train_good_019.png": "610f8cb27c92e8ca7be7f53ab41c19c086472c0d2f896fb1656e59ccbddfec6a",
+    "cable/train/good/train_good_020.png": "ad9a5e683f86d6fcdb882cb3b8d390d513dd222ec0b641dce2e3be9a38d27aae",
+    "cable/train/good/train_good_021.png": "5cc012b0a4ea2813982880580060656da0e309dc8230d56a288a6e19c4b1cd05",
+    "cable/train/good/train_good_022.png": "fdfa15fe3800bc1b0493b719ced10b99f44eee7964e98c1d9c5ffd5d2164736d",
+    "cable/train/good/train_good_023.png": "0e9bbf7832e7ba30be1f1fa288dd34b01800517ae8dce9619c711fff44ee6746",
+    "cable/val/break/val_break_000.png": "f023a410701a6d78cfa34143ed5454a2ec4c64a82c4488255370ce42d1bb9bc9",
+    "cable/val/break/val_break_001.png": "15db7743a1c7a4dd1a3a937e26401140f35b9e9729330f9f0fa3e3915f9e2179",
+    "cable/val/break/val_break_002.png": "55fc01b6cef0f42ed9fa5f6c3249b2c8a91deecc5ac68265e9c772cb71d087ca",
+    "cable/val/break/val_break_003.png": "2061ae31d33b7587a11255603b9605496fd50d83aab444739ecc1fd9cbe8de99",
+    "cable/val/break/val_break_004.png": "274593c634493835968a7f984c9f3c8eb04707aaa5dc4498446459d0240aecb5",
+    "cable/val/break/val_break_005.png": "95ffe619f004b9fe793708f44c4a178a804845d859127bf5b091a52af4722531",
+    "cable/val/good/val_good_000.png": "6080613361c10758c4db6ef8df34cb443d87a643ce87775c3d1220ecf7152a99",
+    "cable/val/good/val_good_001.png": "c8d76b4f9c8a3ab0292d5edaeb3c515755dd5879eb63d22a84b44fb22aa934f2",
+    "cable/val/good/val_good_002.png": "e609f9e23e90ee735d6eb0c57e285c0681299d9bf0f4b38d8b974686aecc1cb7",
+    "cable/val/good/val_good_003.png": "92836f5ad24a0c925d7936a09929e0664ec02aa95bfc62d2260df8892d989d09",
+    "cable/val/good/val_good_004.png": "35386ceb1bbdd5516086b8e28110e06796e6175ffcfcb83af1728c2924d94eee",
+    "cable/val/good/val_good_005.png": "45587755bcf340c852354301562ede13767fc62ec4dc5587a95ecd34685d4d48",
+    "metal_nut/test/good/test_good_000.png": "7971a1584c3153fd65f6e24b417200801374017fb69fa70459f0322860bde647",
+    "metal_nut/test/good/test_good_001.png": "1ccd8deeade91b54bdd4cc25364716c385e9c3e6acd8773c879347aed89fdb0c",
+    "metal_nut/test/good/test_good_002.png": "dcd8f5318776ddeaa79b07fca840fa08e2e1c4fc68ed5fcba47a2623dc796966",
+    "metal_nut/test/good/test_good_003.png": "d2879b73e311f51ff3a018f85ee90307ea61420927deafaaef1c765d2953e135",
+    "metal_nut/test/good/test_good_004.png": "f51052439cf430a3c21d49a619d5a5d46a1bbb2a536f200765f37a295ae69348",
+    "metal_nut/test/good/test_good_005.png": "d37f429e9ad6a609a108e49666ef2c9953b296e7dca03c56230aa644d4e1abf5",
+    "metal_nut/test/good/test_good_006.png": "e0c15078c0c32e07ede59fbfa0d5896bca51d5a1b9bab92bbdee9c3c5e580b30",
+    "metal_nut/test/good/test_good_007.png": "af3115a893afc6cb18c2eade6409cdda4724a8cd90de626c56c10b602afd8203",
+    "metal_nut/test/good/test_good_008.png": "e56a12988deb51d3c2055a8166d0e4063fd1448913cdad8e5660e0fe42956ad9",
+    "metal_nut/test/good/test_good_009.png": "b6d67bf1dcb26401aa96fc808efaaba86811d6430e222ff64de327039400c5ae",
+    "metal_nut/test/good/test_good_010.png": "c525006a81f94e89042668c52e349036320652b268f5c61584b2ccbba57290b9",
+    "metal_nut/test/good/test_good_011.png": "af3bc7e35520305437202d611c3a66da443d83aafeb0d9b46b5c91c41bada97a",
+    "metal_nut/test/hole/test_hole_001.png": "497c003e8b850b113797ddba8eef92a5de24aeaf604598b4ae49e8e5a44375af",
+    "metal_nut/test/hole/test_hole_003.png": "fdd13b5a856ec206371bc14709067162354c330c70b644e2b6e06ed23a45234b",
+    "metal_nut/test/hole/test_hole_005.png": "589e43800173af20c5a28fc0f46cac038ab483e4160988a9e0df39721bb6acd2",
+    "metal_nut/test/hole/test_hole_007.png": "8efa3ac18dbd93b1155fffcf2c4439573c3d7efe839029b5eafa6dc56cfa99c6",
+    "metal_nut/test/hole/test_hole_009.png": "09ddfb2a4a5e4f8f9451ce3431b34cd1e04aedf7f2a68cff3411bdf6f264afde",
+    "metal_nut/test/hole/test_hole_011.png": "95b71e013bceee0415de84f4c4cd50da3a07fa5b7da588e505e42cd3d1647021",
+    "metal_nut/test/scratch/test_scratch_000.png": "2f0e1939915a2e8dbc80cbf50ce72f0403044b8ec3423e65f6f7eeb0a5ae6420",
+    "metal_nut/test/scratch/test_scratch_002.png": "a227f4a685907ae571e17f84b1820bb5fa757889c3cceb90e0a10175d7e1f039",
+    "metal_nut/test/scratch/test_scratch_004.png": "29a6eebcf39d3ad628c0c80ed84bb6f4dc6e30ad2f67d6d7818feeeb34de3afb",
+    "metal_nut/test/scratch/test_scratch_006.png": "201d520654f974e6a80c32d99f12844f04ca6c9e3d96fc30e42c896964d528ae",
+    "metal_nut/test/scratch/test_scratch_008.png": "33a3d5c05fb47540d0b151042090a0ef4631d36afd500b31de60b59da36507ca",
+    "metal_nut/test/scratch/test_scratch_010.png": "6a0bda6453b56357b45b1140e585ce2d00f90380d0057f04c7789a4f148df18c",
+    "metal_nut/train/good/train_good_000.png": "b25db6b2d69c94aa6b9908898212df4073079913a690d0438147f90598f130fc",
+    "metal_nut/train/good/train_good_001.png": "5edcf3a9a04122e20fe68b97ca1c88bfd95e0549fd2c48692cfbda97166118c0",
+    "metal_nut/train/good/train_good_002.png": "ae3cf3623727025e61e1773b0f6de93c5139f42f52e246f508c44ae22031cf18",
+    "metal_nut/train/good/train_good_003.png": "378de3121e9687c1096ef0e6fed439a464b72dd8db4cbaedff16c1fdaf979911",
+    "metal_nut/train/good/train_good_004.png": "1f81a758fa9ca2c704b536ca4bf0e7b3a0bb4c46939c98f04685f6187baebf99",
+    "metal_nut/train/good/train_good_005.png": "e4ebf97f6fa886bcf46cf9be4284b3fb23815f6690321458d79ca8eec29475b7",
+    "metal_nut/train/good/train_good_006.png": "4ef201ccc4ba470414d059b5ee9ac94349f2dc4f0b53f20ac31c0700c40a43ea",
+    "metal_nut/train/good/train_good_007.png": "5ac886ef806abd24f101eb5f92177bfb8966e7340df762f5d3a10f8ab732aa69",
+    "metal_nut/train/good/train_good_008.png": "2f3c6fc5212428bbfbcb576b5e0c55d12a7dc30ec432d565506f826c55ac759e",
+    "metal_nut/train/good/train_good_009.png": "97cd29442b81ff3348f0676780b71c1fb3852202f1b915db8240bf097a896fbe",
+    "metal_nut/train/good/train_good_010.png": "eeaa1aba0696f52fb98b44e77289ca123d2629f9618691004b844f354a7c55b7",
+    "metal_nut/train/good/train_good_011.png": "0e489f35bd5691a7b42d95a05320d7b9b65a2d774263402c41e30f418be94f66",
+    "metal_nut/train/good/train_good_012.png": "774393d950ceee479f7f5edf6d227a395f646468bc831a448d6dbbef7b7469cd",
+    "metal_nut/train/good/train_good_013.png": "d4837f0a15412d6da187a2c3df94da7deb0a41a945e80848e82b4ca91f1285b7",
+    "metal_nut/train/good/train_good_014.png": "f94ea8145a7c874c9b0246ec79ef73b24492e2195edf02f545ecb601d0b20647",
+    "metal_nut/train/good/train_good_015.png": "a7012e90780004766006d3e23e3c754741154b9ef2f1530ae1b965b9ec76221b",
+    "metal_nut/train/good/train_good_016.png": "ddd2698f34ac91759370b970c4a19e55ee1dc6fb56b3e2c5a1d1e5bc2bb5dfd7",
+    "metal_nut/train/good/train_good_017.png": "fdc97bd59e6308beb774d17e7a1eb322b53e69260a387d7ee3ab560ab9b2441a",
+    "metal_nut/train/good/train_good_018.png": "338e4258f521500637e84ed577150cca6ed1ff0e2f244c28719d6efaa866f255",
+    "metal_nut/train/good/train_good_019.png": "e49432c063658597beb4ca05631e739e35d047146419978564c889e44d0fbcdc",
+    "metal_nut/train/good/train_good_020.png": "854d519f69249f066911ecaa291809f81759360cb29654eb81c62105c221c130",
+    "metal_nut/train/good/train_good_021.png": "14647d7fd6df1520dfb8c2fafd84b1ba055095c86e0ecda9e036fc1785787602",
+    "metal_nut/train/good/train_good_022.png": "64b1611d280162a4292326d383dde2a6a35415be26e6190bf5829d95cab50783",
+    "metal_nut/train/good/train_good_023.png": "b46be42c026187a32be1eec8fd177085f0691bf3160c5d9e8c1a26026f7e23c8",
+    "metal_nut/train/good/train_good_024.png": "c9597fa29239825e6ca8b42cfba76e2d44aae53db9be0c3bfbf7036a12bdb2e6",
+    "metal_nut/train/good/train_good_025.png": "40bc5ce1866f1001bb9f4ec73290765300ff4c02cba972145838cd4005724d12",
+    "metal_nut/train/good/train_good_026.png": "4454f3e952ffa06f9fd746ee0bb45a944f5196e8347f19fa61bc789663f2c52a",
+    "metal_nut/train/good/train_good_027.png": "f7cc65c01d22b89680271d87177f421b60bfb070deb1490dea80924ad6ad4c77",
+    "metal_nut/train/good/train_good_028.png": "7b350526dd55f596551041bbd8cb98e30767e81c70e8a5747aaea00c53c0d7e0",
+    "metal_nut/train/good/train_good_029.png": "353c5432c51c7cb8eeeebab0fb22805560f6e5d2e5b187241d744cf6d43f622f",
+    "metal_nut/train/good/train_good_030.png": "848ec2db4a02f7ea2955363ae09c889710b5f8c760c2dbc689ad61fd71a8ad6a",
+    "metal_nut/train/good/train_good_031.png": "20001eaa136c93f5f418c0999144808fe6c043d2abaec9fa3850f3335445e874",
+    "metal_nut/val/good/val_good_000.png": "f500929a98765db77efe2c1a87c081c689a804427d31d79446768cd9511903bc",
+    "metal_nut/val/good/val_good_001.png": "f45fe6127f17fd50a9fba73dda67c6e7a2f0ea1fd8f2c58cde3ab5052c0150bc",
+    "metal_nut/val/good/val_good_002.png": "0d79f569d34dce7f3d18cfd75077808bef7ce653220b2687e6939a28face64a3",
+    "metal_nut/val/good/val_good_003.png": "49734e93f29e1985a3277c55e205e432488f37623c76a624890faac890ff88c7",
+    "metal_nut/val/good/val_good_004.png": "797b471dd7499798d86c7e4a6efb3f8777f0af95be1078f8c9cd4b66707c57de",
+    "metal_nut/val/good/val_good_005.png": "705d921d960a6a691eef9154e5f8dd40cb6bcb7e398c1fc969aa9bbb18ef8d10",
+    "metal_nut/val/good/val_good_006.png": "3a46675c7faa789945f8ac6fde1290fbd52907260f685878390c0ce24d9bad2e",
+    "metal_nut/val/good/val_good_007.png": "c08c9b3c39dc1d25cbdd9dc5bc70968bc4be3acd253fa770c6650680a0e6e96c",
+    "metal_nut/val/hole/val_hole_001.png": "15332aa7b83242ff763bb5ef8f030943c2102a60b887f32cabcf14b2cc2a977a",
+    "metal_nut/val/hole/val_hole_003.png": "fd992ed0d9fdb36b0f6fb419776cde5ac2c270c0ccdbdf67ea66c754e23ae44a",
+    "metal_nut/val/hole/val_hole_005.png": "4d25cb8df44c11a8f1da3e5e287dcd0409a55e75c39498fd3fc73ed172463e2d",
+    "metal_nut/val/hole/val_hole_007.png": "1933c5f9c4278f6c7afc7059e4cb722b7a36ba80da338d899c551d90b31adf7a",
+    "metal_nut/val/scratch/val_scratch_000.png": "64b647e8543c55ae67f296a42f22539768bfdee8e324da90c7d3627488bb82b6",
+    "metal_nut/val/scratch/val_scratch_002.png": "18bae9fc0892c444732234c61c138b59d9ef7dd2398f1694490501c6845e1033",
+    "metal_nut/val/scratch/val_scratch_004.png": "b33ff0bab531273754515b086e5449e9aee6d9e5c25192a46a3ab6e8a9d97677",
+    "metal_nut/val/scratch/val_scratch_006.png": "e758a06474d9bf90c36bad09c9e5640d54d961cf38d7148e9eda95fead5262be"
+  },
+  "generated": true,
+  "n_categories": 2,
+  "note": "Synthetic toy data for local smoke tests. Not MVTec AD.",
+  "overall": {
+    "anomalous_images": 34,
+    "files_hashed": 124,
+    "good_images": 90,
+    "image_sizes": {
+      "64x64": 124
+    },
+    "pixel_masks": 34,
+    "total_images": 124
+  },
+  "root": "data/toy"
+}

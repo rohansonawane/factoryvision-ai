@@ -1,0 +1,10 @@
+FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+# Training image for a CUDA workstation. Not built on the Apple Silicon smoke machine.
+WORKDIR /workspace
+RUN apt-get update && apt-get install -y --no-install-recommends python3.11 python3-pip && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml /workspace/
+COPY src /workspace/src
+COPY configs /workspace/configs
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cu121 \
+    && pip install --no-cache-dir -e . anomalib
+CMD ["python", "scripts/train.py", "--config", "configs/cuda/anomalib_patchcore.yaml"]

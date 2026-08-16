@@ -1,0 +1,30 @@
+{
+  "categories": [
+    "metal_nut",
+    "cable"
+  ],
+  "default_category": "metal_nut",
+  "device": "cpu",
+  "final_model": "padim",
+  "image_size": 64,
+  "models": {
+    "autoencoder": {
+      "bytes": 164231,
+      "image_threshold": 0.046328797936439514,
+      "path": "artifacts/models/autoencoder.pt",
+      "pixel_threshold": 0.2068747729063034
+    },
+    "padim": {
+      "bytes": 53976,
+      "image_threshold": 9.684911727905273,
+      "path": "artifacts/models/padim.npz",
+      "pixel_threshold": 8.599052429199219
+    },
+    "patchcore": {
+      "bytes": 535070,
+      "image_threshold": 1.050812005996704,
+      "path": "artifacts/models/patchcore.npz",
+      "pixel_threshold": 0.837751030921936
+    }
+  }
+}

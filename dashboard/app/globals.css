@@ -1,0 +1,174 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b0f14;
+  color: #e7eef7;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+h1 {
+  font-size: 1.45rem;
+  margin: 0 0 0.4rem;
+}
+
+p {
+  color: #8b9bb4;
+}
+
+.factory-root {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+.sidebar {
+  background: #121821;
+  border-right: 1px solid #243044;
+  padding: 1.25rem 1rem;
+}
+
+.brand {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: #7ee0c8;
+}
+
+.brand span {
+  display: block;
+  color: #8b9bb4;
+  font-size: 0.72rem;
+  margin-top: 0.35rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+nav {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+nav a {
+  color: #c5d0e0;
+  text-decoration: none;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+nav a:hover,
+nav a.active {
+  background: #1c2736;
+  color: #fff;
+}
+
+.main {
+  padding: 1.5rem 2rem 3rem;
+}
+
+.card {
+  background: #121821;
+  border: 1px solid #243044;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge.pass {
+  background: #123b2c;
+  color: #7ee0c8;
+}
+
+.badge.review {
+  background: #3b2a12;
+  color: #f0c27a;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  background: #1f6f5b;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.preview {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #243044;
+  background: #0b0f14;
+}
+
+.empty,
+.error {
+  color: #8b9bb4;
+  padding: 1.5rem;
+}
+
+.error {
+  color: #f0a0a0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.45rem 0.4rem;
+  border-bottom: 1px solid #243044;
+}
+
+.toggles {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+}
+
+.toggles label {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #c5d0e0;
+}

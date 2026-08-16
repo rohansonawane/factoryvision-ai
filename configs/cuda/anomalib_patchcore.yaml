@@ -1,0 +1,28 @@
+# Anomalib PatchCore on CUDA — NOT executed on the Apple Silicon smoke machine.
+# Requires a NVIDIA GPU host, Anomalib, and an official MVTec download you licensed.
+seed_everything: 42
+trainer:
+  accelerator: gpu
+  devices: 1
+  precision: 16-mixed
+  max_epochs: 1
+model:
+  class_path: anomalib.models.Patchcore
+  init_args:
+    backbone: wide_resnet50_2
+    layers:
+      - layer2
+      - layer3
+    pre_trained: true
+    coreset_sampling_ratio: 0.1
+    num_neighbors: 9
+data:
+  class_path: anomalib.data.MVTec
+  init_args:
+    root: data/mvtec
+    category: metal_nut
+    train_batch_size: 32
+    eval_batch_size: 32
+    image_size:
+      - 256
+      - 256

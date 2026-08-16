@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: uv sync --extra dev --no-cache
+      - name: Lint
+        run: uv run ruff check src scripts tests
+      - name: Smoke (toy data, no MVTec)
+        run: |
+          uv run python scripts/generate_toy_data.py
+          uv run python scripts/train.py
+          uv run python scripts/evaluate.py
+          uv run python scripts/benchmark.py
+          uv run pytest tests -q
+          uv run python scripts/collect_environment.py

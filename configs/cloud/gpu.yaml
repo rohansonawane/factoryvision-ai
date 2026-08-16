@@ -1,0 +1,6 @@
+# Placeholder for a cloud GPU job. Do not launch paid instances from this laptop.
+provider: none
+note: Cloud GPU training was not run. Use cloud/run_gpu_training.sh on a licensed workstation.
+anomalib_config: configs/cuda/anomalib_patchcore.yaml
+category: metal_nut
+image_size: 256

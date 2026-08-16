@@ -1,0 +1,50 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Env / secrets
+.env
+.env.local
+*.pem
+
+# Data (never commit raw inspection images)
+data/
+!tests/fixtures/
+!docs/assets/data_samples/
+
+# Models larger than smoke artifacts
+*.ckpt
+*.pth
+*.pt
+!artifacts/models/*.pt
+artifacts/models/*.onnx
+mlruns/
+mlflow.db
+
+# Node
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Generated heatmaps (keep metrics)
+artifacts/inspections/
+artifacts/tmp/

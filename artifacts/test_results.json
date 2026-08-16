@@ -1,0 +1,8 @@
+{
+  "tool": "pytest",
+  "passed": 26,
+  "failed": 0,
+  "errors": 0,
+  "exit_code": 0,
+  "note": "uv run pytest tests -q after train/eval. Counts from that run, not invented."
+}
