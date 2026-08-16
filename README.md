@@ -11,20 +11,20 @@ This repository is independently publishable. Local numbers come from a **tiny g
 <!-- MEASURED_RESULTS_START -->
 # Model comparison (generated from artifacts)
 
-**Final selected model:** `padim` (test image AUROC, then p50 latency).
+**Final selected model:** `autoencoder` (test image AUROC, then p50 latency).
 
 Thresholds were fit on **validation only**. Test numbers below are from `artifacts/metrics.json`.
 
 | model | overall image AUROC | AUPRC | F1 | pixel AUROC | pixel F1 | p50 | p95 | size |
 |---|---|---|---|---|---|---|---|---|
-| autoencoder | 0.7225 | 0.7151 | 0.8085 | 0.8505 | 0.4579 | 0.34 ms | 0.49 ms | 164231 B |
-| padim | 0.9850 | 0.9875 | 0.9474 | 0.9571 | 0.4178 | 0.55 ms | 0.67 ms | 53976 B |
-| patchcore | 0.9825 | 0.9870 | 0.9474 | 0.9872 | 0.4005 | 1.44 ms | 1.83 ms | 535070 B |
+| autoencoder | 1.0000 | 1.0000 | 0.9863 | 0.9845 | 0.6769 | 0.47 ms | 0.56 ms | 630919 B |
+| padim | 1.0000 | 1.0000 | 1.0000 | 0.9780 | 0.3622 | 0.58 ms | 0.67 ms | 104351 B |
+| patchcore | 0.9977 | 0.9978 | 0.9091 | 0.9874 | 0.3981 | 8.53 ms | 8.66 ms | 3698880 B |
 
 ## ONNX
 
-Autoencoder ONNX export succeeded (161454 bytes). Torch CPU 0.3162 ms vs ORT 0.1804 ms (repeats measured in benchmark.py). Faster path: onnx.
-Measured ratio torch/onnx: 1.7525.
+Autoencoder ONNX export succeeded (627570 bytes). Torch CPU 0.3475 ms vs ORT 0.3541 ms (repeats measured in benchmark.py). Faster path: torch.
+Measured ratio torch/onnx: 0.9814.
 
 ## VLM
 
@@ -84,9 +84,9 @@ flowchart TB
 | Dashboard | Next.js App Router `:3103` |
 | Tracking | MLflow compose service `:5103` (optional) |
 | Edge | ONNX export of the autoencoder when `torch.onnx` succeeds |
-| CUDA | Anomalib YAML under `configs/cuda/` — **not run on this Mac** |
+| CUDA | `make gpu-train` on an NVIDIA box — see [GPU_SETUP.md](GPU_SETUP.md). Not run on this Mac. |
 
-## Quickstart
+## Quickstart (this Mac, toy data)
 
 ```bash
 make setup
@@ -95,14 +95,30 @@ make serve    # API 8103
 make ui       # dashboard 3103
 ```
 
-Do **not** download MVTec AD on this laptop. `scripts/download_data.py` documents the official source and **refuses** a fetch if free disk is under 8 GiB.
+## NVIDIA GPU (real MVTec AD)
+
+On a Linux machine with an NVIDIA GPU:
+
+```bash
+git clone https://github.com/rohansonawane/factoryvision-ai.git
+cd factoryvision-ai
+make gpu-setup && make gpu-check
+make gpu-data CATEGORIES=metal_nut          # you must have read MVTec's license
+make gpu-train GPU_CONFIG=configs/cuda/mvtec_single.yaml
+make gpu-eval  GPU_CONFIG=configs/cuda/mvtec_single.yaml
+make gpu-serve
+```
+
+Full 15-category training: `make gpu-data && make gpu-train` (hours). Details: [GPU_SETUP.md](GPU_SETUP.md).
+
+Do **not** download MVTec AD on a 16 GB laptop. `scripts/download_data.py` documents the official source and **refuses** a fetch if free disk is under 8 GiB.
 
 ## Limitations
 
 - Toy metrics ≠ production line, lighting, optics, or MVTec AD.
 - Synthetic telemetry is labeled `synthetic demonstration metadata`.
 - Explanation is a hypothesis: **Detected visual anomaly** vs **Possible operational contributors**. Never “root cause definitely was spindle vibration.”
-- Anomalib EfficientAD / Wide-ResNet PatchCore were not trained here (no NVIDIA GPU).
+- Anomalib EfficientAD / Wide-ResNet PatchCore on MVTec were **not trained on this Mac**. Run them on the NVIDIA box (`GPU_SETUP.md`). GPU metrics go in `docs/GPU_MODEL_COMPARISON.md`, never mixed with the toy table above.
 - Docker daemon may be down; images are still in the repo.
 
 ## License

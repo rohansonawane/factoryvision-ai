@@ -1,0 +1,41 @@
+# Stronger local training than smoke.yaml. Still toy data — not MVTec.
+image_size: 64
+data_root: data/toy
+artifacts_dir: artifacts
+models_dir: artifacts/models
+seed: 42
+device: auto
+categories:
+  - metal_nut
+  - cable
+methods:
+  patchcore:
+    patch_size: 8
+    stride: 4
+    pca_dim: 48
+    max_memory: 20000
+    n_neighbors: 3
+  padim:
+    patch_size: 8
+    stride: 4
+    pca_dim: 32
+    shrinkage: 0.02
+  autoencoder:
+    epochs: 80
+    batch_size: 16
+    lr: 0.001
+    latent: 64
+    seed: 42
+final_selection:
+  quality_metric: test_image_auroc
+  latency_metric: p50_ms
+  note: Choose the model with high validation-derived test quality and acceptable p50 latency.
+threshold:
+  split: val
+  image: max_f1_on_validation_precision_recall_curve
+  pixel: max_pixel_f1_on_validation
+benchmark:
+  repeats: 30
+  warmup: 3
+onnx:
+  export_autoencoder: true

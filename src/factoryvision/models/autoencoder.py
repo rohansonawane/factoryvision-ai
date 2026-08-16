@@ -17,19 +17,19 @@ class ConvAutoencoder(nn.Module):
     def __init__(self, latent: int = 32) -> None:
         super().__init__()
         self.encoder = nn.Sequential(
-            nn.Conv2d(3, 16, 3, stride=2, padding=1),
+            nn.Conv2d(3, 32, 3, stride=2, padding=1),
             nn.ReLU(inplace=True),
-            nn.Conv2d(16, 32, 3, stride=2, padding=1),
+            nn.Conv2d(32, 64, 3, stride=2, padding=1),
             nn.ReLU(inplace=True),
-            nn.Conv2d(32, latent, 3, stride=2, padding=1),
+            nn.Conv2d(64, latent, 3, stride=2, padding=1),
             nn.ReLU(inplace=True),
         )
         self.decoder = nn.Sequential(
-            nn.ConvTranspose2d(latent, 32, 4, stride=2, padding=1),
+            nn.ConvTranspose2d(latent, 64, 4, stride=2, padding=1),
             nn.ReLU(inplace=True),
-            nn.ConvTranspose2d(32, 16, 4, stride=2, padding=1),
+            nn.ConvTranspose2d(64, 32, 4, stride=2, padding=1),
             nn.ReLU(inplace=True),
-            nn.ConvTranspose2d(16, 3, 4, stride=2, padding=1),
+            nn.ConvTranspose2d(32, 3, 4, stride=2, padding=1),
             nn.Sigmoid(),
         )
 
@@ -57,6 +57,8 @@ class ConvAutoencoderDetector(AnomalyDetector):
         self.device = get_device()
         self.net = ConvAutoencoder(latent=latent)
         self.train_loss_history: list[float] = []
+        self.score_percentile = 99.0
+        self.heatmap_sigma = 1.0
 
     def fit(self, images: np.ndarray) -> None:
         torch.manual_seed(self.seed)
@@ -66,23 +68,36 @@ class ConvAutoencoderDetector(AnomalyDetector):
             TensorDataset(tensor),
             batch_size=min(self.batch_size, len(tensor)),
             shuffle=True,
+            pin_memory=self.device.type == "cuda",
         )
-        opt = torch.optim.Adam(self.net.parameters(), lr=self.lr)
-        loss_fn = nn.MSELoss()
+        opt = torch.optim.Adam(self.net.parameters(), lr=self.lr, weight_decay=1e-5)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(self.epochs, 1))
+        mse_fn = nn.MSELoss()
+        l1_fn = nn.L1Loss()
+        use_amp = self.device.type == "cuda"
+        scaler = torch.amp.GradScaler("cuda") if use_amp else None
         self.net.train()
         self.train_loss_history = []
         for _ in range(self.epochs):
             running = 0.0
             n_batches = 0
             for (batch,) in loader:
-                batch = batch.to(self.device)
-                opt.zero_grad()
-                recon = self.net(batch)
-                loss = loss_fn(recon, batch)
-                loss.backward()
-                opt.step()
-                running += float(loss.item())
+                batch = batch.to(self.device, non_blocking=self.device.type == "cuda")
+                noisy = (batch + 0.02 * torch.randn_like(batch)).clamp(0, 1)
+                opt.zero_grad(set_to_none=True)
+                with torch.autocast(device_type="cuda", enabled=use_amp):
+                    recon = self.net(noisy)
+                    loss = mse_fn(recon, batch) + 0.5 * l1_fn(recon, batch)
+                if scaler is not None:
+                    scaler.scale(loss).backward()
+                    scaler.step(opt)
+                    scaler.update()
+                else:
+                    loss.backward()
+                    opt.step()
+                running += float(loss.detach().float().item())
                 n_batches += 1
+            sched.step()
             self.train_loss_history.append(running / max(n_batches, 1))
         self.net.eval()
 
@@ -94,7 +109,12 @@ class ConvAutoencoderDetector(AnomalyDetector):
         recon = self.net(tensor).clamp(0, 1)
         err = (tensor - recon).abs().mean(dim=1)
         heatmaps = err.detach().cpu().numpy().astype(np.float32)
-        image_scores = heatmaps.reshape(heatmaps.shape[0], -1).mean(axis=1).astype(np.float32)
+        from factoryvision.inference.postprocess import smooth_heatmaps
+
+        heatmaps = smooth_heatmaps(heatmaps, sigma=self.heatmap_sigma)
+        # Local defects are drowned by a global mean; use a high percentile like PatchCore/PaDiM max.
+        flat = heatmaps.reshape(heatmaps.shape[0], -1)
+        image_scores = np.percentile(flat, self.score_percentile, axis=1).astype(np.float32)
         return image_scores, heatmaps
 
     def save(self, path: Path) -> None:

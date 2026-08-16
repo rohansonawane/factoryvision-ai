@@ -16,8 +16,8 @@ build/
 .env.local
 *.pem
 
-# Data (never commit raw inspection images)
-data/
+# Data (never commit raw inspection images). Leading slash = repo root only.
+/data/
 !tests/fixtures/
 !docs/assets/data_samples/
 
@@ -27,6 +27,9 @@ data/
 *.pt
 !artifacts/models/*.pt
 artifacts/models/*.onnx
+artifacts/models/*.npz
+artifacts/gpu/
+*.tar.xz
 mlruns/
 mlflow.db
 
@@ -34,6 +37,7 @@ mlflow.db
 dashboard/node_modules/
 dashboard/.next/
 dashboard/out/
+dashboard/tsconfig.tsbuildinfo
 
 # OS / IDE
 .DS_Store

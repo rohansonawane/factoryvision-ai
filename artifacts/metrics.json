@@ -5,77 +5,77 @@
       "categories": {
         "cable": {
           "image": {
-            "auprc": 0.837202380952381,
-            "auroc": 0.78125,
-            "f1": 0.6666666666666666,
-            "n": 16,
-            "n_anomalous": 8,
-            "n_good": 8,
-            "precision": 0.5,
+            "auprc": 1.0,
+            "auroc": 1.0,
+            "f1": 1.0,
+            "n": 32,
+            "n_anomalous": 16,
+            "n_good": 16,
+            "precision": 1.0,
             "recall": 1.0,
-            "threshold": 0.046328797936439514
+            "threshold": 0.08573948591947556
           },
           "pixel": {
-            "n_pixels": 65536,
-            "n_positive_pixels": 536,
-            "pixel_auprc": 0.08204247510749092,
-            "pixel_auroc": 0.7869764638346729,
-            "pixel_f1": 0.1381011097410604,
-            "pixel_precision": 0.20363636363636364,
-            "pixel_recall": 0.1044776119402985,
-            "pixel_threshold": 0.2068747729063034
+            "n_pixels": 131072,
+            "n_positive_pixels": 1040,
+            "pixel_auprc": 0.8163205078276337,
+            "pixel_auroc": 0.994332408413077,
+            "pixel_f1": 0.7134894091415831,
+            "pixel_precision": 0.8488063660477454,
+            "pixel_recall": 0.6153846153846154,
+            "pixel_threshold": 0.10862310230731964
           }
         },
         "metal_nut": {
           "image": {
-            "auprc": 0.9935897435897435,
-            "auroc": 0.9930555555555555,
-            "f1": 0.9565217391304348,
-            "n": 24,
-            "n_anomalous": 12,
-            "n_good": 12,
-            "precision": 1.0,
-            "recall": 0.9166666666666666,
-            "threshold": 0.046328797936439514
+            "auprc": 1.0,
+            "auroc": 1.0,
+            "f1": 0.975609756097561,
+            "n": 40,
+            "n_anomalous": 20,
+            "n_good": 20,
+            "precision": 0.9523809523809523,
+            "recall": 1.0,
+            "threshold": 0.08573948591947556
           },
           "pixel": {
-            "n_pixels": 98304,
-            "n_positive_pixels": 926,
-            "pixel_auprc": 0.6047426183446137,
-            "pixel_auroc": 0.8684751772467622,
-            "pixel_f1": 0.6187228766274023,
-            "pixel_precision": 0.7263464337700145,
-            "pixel_recall": 0.5388768898488121,
-            "pixel_threshold": 0.2068747729063034
+            "n_pixels": 163840,
+            "n_positive_pixels": 1734,
+            "pixel_auprc": 0.6966942747055611,
+            "pixel_auroc": 0.9807304217948667,
+            "pixel_f1": 0.6605092361457813,
+            "pixel_precision": 0.582306338028169,
+            "pixel_recall": 0.7629757785467128,
+            "pixel_threshold": 0.10862310230731964
           }
         }
       },
-      "image_threshold": 0.046328797936439514,
-      "model_bytes": 164231,
+      "image_threshold": 0.08573948591947556,
+      "model_bytes": 630919,
       "overall": {
         "image": {
-          "auprc": 0.7150726069924064,
-          "auroc": 0.7225,
-          "f1": 0.8085106382978723,
-          "n": 40,
-          "n_anomalous": 20,
-          "n_good": 20,
-          "precision": 0.7037037037037037,
-          "recall": 0.95,
-          "threshold": 0.046328797936439514
+          "auprc": 1.0,
+          "auroc": 1.0,
+          "f1": 0.9863013698630136,
+          "n": 72,
+          "n_anomalous": 36,
+          "n_good": 36,
+          "precision": 0.972972972972973,
+          "recall": 1.0,
+          "threshold": 0.08573948591947556
         },
         "pixel": {
-          "n_pixels": 163840,
-          "n_positive_pixels": 1462,
-          "pixel_auprc": 0.41752409208649893,
-          "pixel_auroc": 0.8504776537777057,
-          "pixel_f1": 0.45792079207920794,
-          "pixel_precision": 0.5769230769230769,
-          "pixel_recall": 0.3796169630642955,
-          "pixel_threshold": 0.2068747729063034
+          "n_pixels": 294912,
+          "n_positive_pixels": 2774,
+          "pixel_auprc": 0.6899525764366988,
+          "pixel_auroc": 0.984465919018835,
+          "pixel_f1": 0.676896551724138,
+          "pixel_precision": 0.6487111698612029,
+          "pixel_recall": 0.7076423936553713,
+          "pixel_threshold": 0.10862310230731964
         }
       },
-      "pixel_threshold": 0.2068747729063034
+      "pixel_threshold": 0.10862310230731964
     },
     "padim": {
       "categories": {
@@ -84,74 +84,74 @@
             "auprc": 1.0,
             "auroc": 1.0,
             "f1": 1.0,
-            "n": 16,
-            "n_anomalous": 8,
-            "n_good": 8,
+            "n": 32,
+            "n_anomalous": 16,
+            "n_good": 16,
             "precision": 1.0,
             "recall": 1.0,
-            "threshold": 9.684911727905273
+            "threshold": 18.000106811523438
           },
           "pixel": {
-            "n_pixels": 65536,
-            "n_positive_pixels": 536,
-            "pixel_auprc": 0.3938437534039166,
-            "pixel_auroc": 0.9756426521239954,
-            "pixel_f1": 0.46121372031662267,
-            "pixel_precision": 0.3215599705665931,
-            "pixel_recall": 0.8152985074626866,
-            "pixel_threshold": 8.599052429199219
+            "n_pixels": 131072,
+            "n_positive_pixels": 1040,
+            "pixel_auprc": 0.26780665540930004,
+            "pixel_auroc": 0.9822623099876007,
+            "pixel_f1": 0.35361216730038025,
+            "pixel_precision": 0.29245283018867924,
+            "pixel_recall": 0.44711538461538464,
+            "pixel_threshold": 20.896560668945312
           }
         },
         "metal_nut": {
           "image": {
             "auprc": 1.0,
             "auroc": 1.0,
-            "f1": 0.9090909090909091,
-            "n": 24,
-            "n_anomalous": 12,
-            "n_good": 12,
+            "f1": 1.0,
+            "n": 40,
+            "n_anomalous": 20,
+            "n_good": 20,
             "precision": 1.0,
-            "recall": 0.8333333333333334,
-            "threshold": 9.684911727905273
+            "recall": 1.0,
+            "threshold": 18.000106811523438
           },
           "pixel": {
-            "n_pixels": 98304,
-            "n_positive_pixels": 926,
-            "pixel_auprc": 0.3362202392896128,
-            "pixel_auroc": 0.9836796839037489,
-            "pixel_f1": 0.38592420726991494,
-            "pixel_precision": 0.3006024096385542,
-            "pixel_recall": 0.5388768898488121,
-            "pixel_threshold": 8.599052429199219
+            "n_pixels": 163840,
+            "n_positive_pixels": 1734,
+            "pixel_auprc": 0.31750161480577854,
+            "pixel_auroc": 0.9809403532093024,
+            "pixel_f1": 0.36674622116149563,
+            "pixel_precision": 0.2799028536733455,
+            "pixel_recall": 0.5317185697808535,
+            "pixel_threshold": 20.896560668945312
           }
         }
       },
-      "image_threshold": 9.684911727905273,
-      "model_bytes": 53976,
+      "image_threshold": 18.000106811523438,
+      "model_bytes": 104351,
       "overall": {
         "image": {
-          "auprc": 0.9875,
-          "auroc": 0.985,
-          "f1": 0.9473684210526315,
-          "n": 40,
-          "n_anomalous": 20,
-          "n_good": 20,
+          "auprc": 1.0,
+          "auroc": 1.0,
+          "f1": 1.0,
+          "n": 72,
+          "n_anomalous": 36,
+          "n_good": 36,
           "precision": 1.0,
-          "recall": 0.9,
-          "threshold": 9.684911727905273
+          "recall": 1.0,
+          "threshold": 18.000106811523438
         },
         "pixel": {
-          "n_pixels": 163840,
-          "n_positive_pixels": 1462,
-          "pixel_auprc": 0.32583679881475025,
-          "pixel_auroc": 0.957068597635899,
-          "pixel_f1": 0.4177638919883955,
-          "pixel_precision": 0.3100364359059291,
-          "pixel_recall": 0.640218878248974,
-          "pixel_threshold": 8.599052429199219
+          "n_pixels": 294912,
+          "n_positive_pixels": 2774,
+          "pixel_auprc": 0.29122532764084397,
+          "pixel_auroc": 0.978009477358191,
+          "pixel_f1": 0.36223557064507705,
+          "pixel_precision": 0.28398853398853396,
+          "pixel_recall": 0.5,
+          "pixel_threshold": 20.896560668945312
         }
       },
-      "pixel_threshold": 8.599052429199219
+      "pixel_threshold": 20.896560668945312
     },
     "patchcore": {
       "categories": {
@@ -159,75 +159,75 @@
           "image": {
             "auprc": 1.0,
             "auroc": 1.0,
-            "f1": 1.0,
-            "n": 16,
-            "n_anomalous": 8,
-            "n_good": 8,
+            "f1": 0.8148148148148148,
+            "n": 32,
+            "n_anomalous": 16,
+            "n_good": 16,
             "precision": 1.0,
-            "recall": 1.0,
-            "threshold": 1.050812005996704
+            "recall": 0.6875,
+            "threshold": 1.2005420923233032
           },
           "pixel": {
-            "n_pixels": 65536,
-            "n_positive_pixels": 536,
-            "pixel_auprc": 0.3271297964940318,
-            "pixel_auroc": 0.9891441446613088,
-            "pixel_f1": 0.4401588201928531,
-            "pixel_precision": 0.3162184189079055,
-            "pixel_recall": 0.7238805970149254,
-            "pixel_threshold": 0.837751030921936
+            "n_pixels": 131072,
+            "n_positive_pixels": 1040,
+            "pixel_auprc": 0.37584662578650185,
+            "pixel_auroc": 0.9919766606267333,
+            "pixel_f1": 0.3571785892946473,
+            "pixel_precision": 0.3722627737226277,
+            "pixel_recall": 0.34326923076923077,
+            "pixel_threshold": 0.9712981581687927
           }
         },
         "metal_nut": {
           "image": {
             "auprc": 1.0,
             "auroc": 1.0,
-            "f1": 0.9090909090909091,
-            "n": 24,
-            "n_anomalous": 12,
-            "n_good": 12,
+            "f1": 0.9743589743589743,
+            "n": 40,
+            "n_anomalous": 20,
+            "n_good": 20,
             "precision": 1.0,
-            "recall": 0.8333333333333334,
-            "threshold": 1.050812005996704
+            "recall": 0.95,
+            "threshold": 1.2005420923233032
           },
           "pixel": {
-            "n_pixels": 98304,
-            "n_positive_pixels": 926,
-            "pixel_auprc": 0.45648239812295344,
-            "pixel_auroc": 0.9883372868136003,
-            "pixel_f1": 0.38368725868725867,
-            "pixel_precision": 0.24704785581106278,
-            "pixel_recall": 0.8585313174946004,
-            "pixel_threshold": 0.837751030921936
+            "n_pixels": 163840,
+            "n_positive_pixels": 1734,
+            "pixel_auprc": 0.433220382333316,
+            "pixel_auroc": 0.9886691911515143,
+            "pixel_f1": 0.40891601432930874,
+            "pixel_precision": 0.2655523005342064,
+            "pixel_recall": 0.8886966551326413,
+            "pixel_threshold": 0.9712981581687927
           }
         }
       },
-      "image_threshold": 1.050812005996704,
-      "model_bytes": 535070,
+      "image_threshold": 1.2005420923233032,
+      "model_bytes": 3698880,
       "overall": {
         "image": {
-          "auprc": 0.9870370370370369,
-          "auroc": 0.9824999999999999,
-          "f1": 0.9473684210526315,
-          "n": 40,
-          "n_anomalous": 20,
-          "n_good": 20,
+          "auprc": 0.9977664067576348,
+          "auroc": 0.9976851851851851,
+          "f1": 0.9090909090909091,
+          "n": 72,
+          "n_anomalous": 36,
+          "n_good": 36,
           "precision": 1.0,
-          "recall": 0.9,
-          "threshold": 1.050812005996704
+          "recall": 0.8333333333333334,
+          "threshold": 1.2005420923233032
         },
         "pixel": {
-          "n_pixels": 163840,
-          "n_positive_pixels": 1462,
-          "pixel_auprc": 0.39867909312245114,
-          "pixel_auroc": 0.9871532236033875,
-          "pixel_f1": 0.4005417301506687,
-          "pixel_precision": 0.26614173228346455,
-          "pixel_recall": 0.8091655266757866,
-          "pixel_threshold": 0.837751030921936
+          "n_pixels": 294912,
+          "n_positive_pixels": 2774,
+          "pixel_auprc": 0.37715719866546804,
+          "pixel_auroc": 0.9873728633784165,
+          "pixel_f1": 0.39807046979865773,
+          "pixel_precision": 0.2806861875184857,
+          "pixel_recall": 0.6842105263157895,
+          "pixel_threshold": 0.9712981581687927
         }
       },
-      "pixel_threshold": 0.837751030921936
+      "pixel_threshold": 0.9712981581687927
     }
   },
   "split": "test",

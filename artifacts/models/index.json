@@ -5,26 +5,26 @@
   ],
   "default_category": "metal_nut",
   "device": "cpu",
-  "final_model": "padim",
+  "final_model": "autoencoder",
   "image_size": 64,
   "models": {
     "autoencoder": {
-      "bytes": 164231,
-      "image_threshold": 0.046328797936439514,
+      "bytes": 630919,
+      "image_threshold": 0.08573948591947556,
       "path": "artifacts/models/autoencoder.pt",
-      "pixel_threshold": 0.2068747729063034
+      "pixel_threshold": 0.10862310230731964
     },
     "padim": {
-      "bytes": 53976,
-      "image_threshold": 9.684911727905273,
+      "bytes": 104351,
+      "image_threshold": 18.000106811523438,
       "path": "artifacts/models/padim.npz",
-      "pixel_threshold": 8.599052429199219
+      "pixel_threshold": 20.896560668945312
     },
     "patchcore": {
-      "bytes": 535070,
-      "image_threshold": 1.050812005996704,
+      "bytes": 3698880,
+      "image_threshold": 1.2005420923233032,
       "path": "artifacts/models/patchcore.npz",
-      "pixel_threshold": 0.837751030921936
+      "pixel_threshold": 0.9712981581687927
     }
   }
 }

@@ -8,11 +8,13 @@ Out of scope: proving machine root cause, real-time robot control without a huma
 
 ## Methods (implemented and trained locally)
 
-1. **PatchCore-style** — RGB patches → PCA → memory bank of normal patches → nearest-neighbour distance. Image score = max patch distance.
-2. **PaDiM-style** — same patches → per-location Gaussian with diagonal shrinkage covariance → Mahalanobis-like score.
-3. **Conv autoencoder** — tiny stride-2 CNN, MSE reconstruction, mean pixel error as score. Included to show a naive baseline.
+1. **PatchCore-style** — smoke: RGB patches → PCA → memory bank. GPU: frozen Wide-ResNet-50 (`layer2`+`layer3`) → coreset memory bank → k-NN. Image score = max patch distance.
+2. **PaDiM-style** — smoke: RGB patches + diagonal Gaussians. GPU: frozen ResNet-18 multi-layer embeddings + per-location Gaussian.
+3. **Conv autoencoder** — reconstruction baseline (weaker on real industrial photos).
 
-Anomalib PatchCore / PaDiM / EfficientAD YAML files in `configs/cuda/` target NVIDIA machines and were **not** trained here.
+Train **one detector per object category**. Anomalib YAML under `configs/cuda/anomalib_*.yaml` is optional. Native `make gpu-train` is the supported NVIDIA path.
+
+Mac toy metrics: `artifacts/metrics.json`. GPU MVTec metrics (after you run them): `artifacts/gpu/metrics.json`.
 
 ## Metrics
 

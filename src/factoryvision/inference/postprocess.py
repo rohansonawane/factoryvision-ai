@@ -7,6 +7,17 @@ from io import BytesIO
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import gaussian_filter
+
+
+def smooth_heatmaps(heatmaps: np.ndarray, sigma: float = 1.0) -> np.ndarray:
+    """Blur anomaly maps so pixel thresholds align better with defect masks."""
+    if sigma <= 0:
+        return heatmaps
+    out = np.empty_like(heatmaps, dtype=np.float32)
+    for i in range(heatmaps.shape[0]):
+        out[i] = gaussian_filter(heatmaps[i].astype(np.float32), sigma=sigma)
+    return out
 
 
 def to_uint8_image(image: np.ndarray) -> Image.Image:

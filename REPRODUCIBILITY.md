@@ -2,9 +2,9 @@
 
 ## Environment
 
-Python **3.11** via `uv` (`requires-python = ">=3.11,<3.12"`). Interpreter path used in the Makefile: `/opt/homebrew/bin/python3.11`.
+Python **3.11** via `uv` (`requires-python = ">=3.11,<3.12"`). `make setup` uses `uv sync --python 3.11` so Linux GPU boxes do not need Homebrew.
 
-Recorded after smoke: `artifacts/environment.json`.
+Recorded after Mac smoke: `artifacts/environment.json`. After GPU training: `artifacts/gpu/` (gitignored weights).
 
 ## Commands
 
@@ -22,10 +22,21 @@ make smoke
 
 Seeds: `42` in `configs/local/smoke.yaml` and the toy generator.
 
-## What is not reproduced here
+## GPU workstation (NVIDIA)
+
+See [GPU_SETUP.md](GPU_SETUP.md). Seeds stay `42`. MVTec is downloaded on that machine only.
+
+```bash
+make gpu-setup && make gpu-check
+make gpu-data CATEGORIES=metal_nut
+make gpu-train GPU_CONFIG=configs/cuda/mvtec_single.yaml
+make gpu-eval  GPU_CONFIG=configs/cuda/mvtec_single.yaml
+```
+
+## What is not reproduced on the Mac
 
 - Full MVTec AD training
-- Anomalib on CUDA
+- CUDA Wide-ResNet PatchCore / PaDiM numbers
 - A downloaded VLM
 - Docker compose, if the daemon is down
 

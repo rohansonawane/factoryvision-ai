@@ -31,15 +31,19 @@ MAX_SIDE = int(os.environ.get("API_MAX_IMAGE_SIDE", "1024"))
 
 class AppState:
     pipelines: dict[str, InspectionPipeline]
+    pipelines_by_category: dict[str, dict[str, InspectionPipeline]]
     default_model: str
     default_category: str
+    categories: list[str]
     metrics: dict[str, Any]
     image_size: int
 
     def __init__(self) -> None:
         self.pipelines = {}
+        self.pipelines_by_category = {}
         self.default_model = "patchcore"
         self.default_category = "metal_nut"
+        self.categories = []
         self.metrics = {}
         self.image_size = 64
 
@@ -49,27 +53,79 @@ STATE = AppState()
 
 def _discover_models() -> None:
     STATE.pipelines.clear()
+    STATE.pipelines_by_category = {}
     if not MODELS_DIR.exists():
         logger.info("No models directory at %s", MODELS_DIR)
         return
     meta_path = MODELS_DIR / "index.json"
     index: dict[str, Any] = load_json(meta_path) if meta_path.exists() else {}
     STATE.image_size = int(index.get("image_size", 64))
-    STATE.default_model = str(index.get("final_model", "patchcore"))
+    STATE.default_model = str(index.get("final_model") or index.get("default_model") or "patchcore")
     STATE.default_category = str(index.get("default_category", "metal_nut"))
-    for name in ("patchcore", "padim", "autoencoder"):
+    STATE.categories = list(index.get("categories") or [STATE.default_category])
+    for name, meta in (index.get("models") or {}).items():
+        by_cat = meta.get("by_category") or {}
+        if by_cat:
+            STATE.pipelines_by_category[name] = {}
+            for category, cat_meta in by_cat.items():
+                path = Path(cat_meta["path"])
+                if not path.exists():
+                    continue
+                detector = load_detector(name, path)
+                STATE.pipelines_by_category[name][category] = InspectionPipeline(
+                    detector, category=category, image_size=STATE.image_size
+                )
+            default_pipe = STATE.pipelines_by_category[name].get(STATE.default_category)
+            if default_pipe is None and STATE.pipelines_by_category[name]:
+                default_pipe = next(iter(STATE.pipelines_by_category[name].values()))
+            if default_pipe is not None:
+                STATE.pipelines[name] = default_pipe
+            continue
         suffix = ".pt" if name == "autoencoder" else ".npz"
-        path = MODELS_DIR / f"{name}{suffix}"
+        path = Path(str(meta.get("path") or ""))
+        if not path.exists():
+            path = MODELS_DIR / f"{name}{suffix}"
         if not path.exists():
             continue
         detector = load_detector(name, path)
-        category = STATE.default_category
         STATE.pipelines[name] = InspectionPipeline(
-            detector, category=category, image_size=STATE.image_size
+            detector, category=STATE.default_category, image_size=STATE.image_size
         )
+    if not STATE.pipelines:
+        for name in ("patchcore", "padim", "autoencoder"):
+            suffix = ".pt" if name == "autoencoder" else ".npz"
+            path = MODELS_DIR / f"{name}{suffix}"
+            if not path.exists():
+                continue
+            detector = load_detector(name, path)
+            STATE.pipelines[name] = InspectionPipeline(
+                detector, category=STATE.default_category, image_size=STATE.image_size
+            )
+    if STATE.default_model not in STATE.pipelines and STATE.pipelines:
+        STATE.default_model = next(iter(STATE.pipelines))
     metrics_path = ARTIFACTS / "metrics.json"
     if metrics_path.exists():
         STATE.metrics = load_json(metrics_path)
+
+
+def _select_pipeline(name: str, category: str | None) -> InspectionPipeline:
+    if name not in STATE.pipelines:
+        raise HTTPException(status_code=404, detail=f"Unknown model {name}")
+    want = category or STATE.default_category
+    by_cat = STATE.pipelines_by_category.get(name) or {}
+    if by_cat:
+        if want in by_cat:
+            return by_cat[want]
+        raise HTTPException(
+            status_code=404,
+            detail=f"No {name} weights for category {want}. Available: {sorted(by_cat)}",
+        )
+    pipeline = STATE.pipelines[name]
+    if category:
+        return InspectionPipeline(
+            pipeline.detector, category=category, image_size=pipeline.image_size
+        )
+    return pipeline
 
 
 @asynccontextmanager
@@ -87,7 +143,11 @@ def create_app() -> FastAPI:
     )
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=[
+            "http://localhost:3103",
+            "http://127.0.0.1:3103",
+        ],
+        allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
@@ -116,6 +176,8 @@ def create_app() -> FastAPI:
             "status": "ready",
             "models": sorted(STATE.pipelines),
             "default_model": STATE.default_model,
+            "default_category": STATE.default_category,
+            "categories": STATE.categories,
         }
 
     @application.get("/metrics", response_class=PlainTextResponse)
@@ -137,9 +199,15 @@ def create_app() -> FastAPI:
                     "version": pipeline.detector.version,
                     "image_threshold": pipeline.detector.image_threshold,
                     "pixel_threshold": pipeline.detector.pixel_threshold,
+                    "categories": sorted(STATE.pipelines_by_category.get(name, {}))
+                    or STATE.categories,
                 }
             )
-        return {"models": items, "default": STATE.default_model}
+        return {
+            "models": items,
+            "default": STATE.default_model,
+            "default_category": STATE.default_category,
+        }
 
     @application.get("/api/v1/benchmarks")
     def benchmarks() -> dict[str, Any]:
@@ -165,8 +233,7 @@ def create_app() -> FastAPI:
         if not STATE.pipelines:
             raise HTTPException(status_code=503, detail="No anomaly models loaded.")
         name = model or STATE.default_model
-        if name not in STATE.pipelines:
-            raise HTTPException(status_code=404, detail=f"Unknown model {name}")
+        pipeline = _select_pipeline(name, category)
         data = await file.read()
         image, _safe = validate_image_bytes(
             data,
@@ -175,11 +242,6 @@ def create_app() -> FastAPI:
             MAX_BYTES,
             MAX_SIDE,
         )
-        pipeline = STATE.pipelines[name]
-        if category:
-            pipeline = InspectionPipeline(
-                pipeline.detector, category=category, image_size=pipeline.image_size
-            )
         result = pipeline.inspect_pil(image, include_images=True)
         telemetry = None
         if include_telemetry or telemetry_json:
@@ -205,13 +267,7 @@ def create_app() -> FastAPI:
         if not STATE.pipelines:
             raise HTTPException(status_code=503, detail="No anomaly models loaded.")
         name = model or STATE.default_model
-        if name not in STATE.pipelines:
-            raise HTTPException(status_code=404, detail=f"Unknown model {name}")
-        pipeline = STATE.pipelines[name]
-        if category:
-            pipeline = InspectionPipeline(
-                pipeline.detector, category=category, image_size=pipeline.image_size
-            )
+        pipeline = _select_pipeline(name, category)
         limits = UploadLimits(max_bytes=MAX_BYTES, max_side=MAX_SIDE)
         rows = []
         for upload in files:

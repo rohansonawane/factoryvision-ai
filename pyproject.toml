@@ -5,7 +5,7 @@ description = "Industrial visual anomaly detection, defect localization, edge in
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11,<3.12"
-authors = [{ name = "Rohan" }]
+authors = [{ name = "Rohan Sonawane" }]
 keywords = ["anomaly-detection", "visual-inspection", "manufacturing", "patchcore", "padim"]
 dependencies = [
     "numpy>=1.26,<2.3",
@@ -30,6 +30,12 @@ dev = [
     "pytest-cov>=5.0,<7",
     "ruff>=0.8,<0.12",
     "mypy>=1.13,<2",
+]
+gpu = [
+    "torchvision>=0.19,<0.23",
+]
+anomalib = [
+    "anomalib>=1.2,<3",
 ]
 
 [project.scripts]

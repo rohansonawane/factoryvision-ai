@@ -1,17 +1,34 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { API_URL, InspectionResult } from "@/lib/types";
 
 type View = "original" | "overlay" | "heatmap" | "mask";
 
 export default function LiveInspectionPage() {
   const [file, setFile] = useState<File | null>(null);
-  const [model, setModel] = useState("patchcore");
+  const [model, setModel] = useState("padim");
+  const [models, setModels] = useState<string[]>(["padim", "patchcore", "autoencoder"]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<InspectionResult | null>(null);
   const [view, setView] = useState<View>("overlay");
+
+  useEffect(() => {
+    fetch(`${API_URL}/api/v1/models`)
+      .then(async (res) => {
+        if (!res.ok) return;
+        const payload = (await res.json()) as { models?: { name: string }[]; default?: string };
+        const names = (payload.models || []).map((item) => item.name).filter(Boolean);
+        if (names.length > 0) {
+          setModels(names);
+          if (payload.default && names.includes(payload.default)) {
+            setModel(payload.default);
+          }
+        }
+      })
+      .catch(() => undefined);
+  }, []);
 
   const src = useMemo(() => {
     if (!result) return null;
@@ -61,9 +78,11 @@ export default function LiveInspectionPage() {
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
         />
         <select value={model} onChange={(e) => setModel(e.target.value)} style={{ margin: "0 0.8rem" }}>
-          <option value="patchcore">patchcore</option>
-          <option value="padim">padim</option>
-          <option value="autoencoder">autoencoder</option>
+          {models.map((name) => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
         </select>
         <button type="submit" disabled={!file || busy}>
           {busy ? "Inspecting…" : "Inspect"}

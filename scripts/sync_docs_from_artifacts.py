@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -38,12 +39,21 @@ def select_final(metrics: dict, bench: dict) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--artifacts", type=Path, default=Path("artifacts"))
+    parser.add_argument("--output", type=Path, default=Path("docs/MEASURED_RESULTS.md"))
+    parser.add_argument(
+        "--no-readme-patch",
+        action="store_true",
+        help="Do not inject numbers into README.md (use for GPU runs).",
+    )
+    args = parser.parse_args()
     root = Path(".")
-    artifacts = root / "artifacts"
+    artifacts = args.artifacts
     metrics_path = artifacts / "metrics.json"
     bench_path = artifacts / "benchmark.json"
     if not metrics_path.exists():
-        print("No artifacts/metrics.json — run evaluate first.")
+        print(f"No {metrics_path} — run evaluate first.")
         return
     metrics = load_json(metrics_path)
     bench = load_json(bench_path) if bench_path.exists() else {"models": {}}
@@ -97,26 +107,30 @@ def main() -> None:
         "",
         "## VLM",
         "",
-        "A vision-language model was **not** downloaded (16 GB RAM). "
-        "Explanations use `TemplateExplainer`. Pass/fail remains the anomaly detector.",
+        "A vision-language model is **not** required for pass/fail. "
+        "Explanations use `TemplateExplainer`. The detector remains the verdict.",
         "",
     ]
-    (root / "docs" / "MODEL_COMPARISON.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-    results_md = root / "docs" / "MEASURED_RESULTS.md"
-    results_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-    # Patch README results block between markers
-    readme = root / "README.md"
-    if readme.exists():
-        text = readme.read_text(encoding="utf-8")
-        start = "<!-- MEASURED_RESULTS_START -->"
-        end = "<!-- MEASURED_RESULTS_END -->"
-        if start in text and end in text:
-            block = "\n".join(lines)
-            pre, rest = text.split(start, 1)
-            _, post = rest.split(end, 1)
-            readme.write_text(pre + start + "\n" + block + "\n" + end + post, encoding="utf-8")
+    comparison_md = args.output
+    comparison_md.parent.mkdir(parents=True, exist_ok=True)
+    comparison_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if not args.no_readme_patch:
+        (root / "docs" / "MODEL_COMPARISON.md").write_text(
+            "\n".join(lines) + "\n", encoding="utf-8"
+        )
+        (root / "docs" / "MEASURED_RESULTS.md").write_text(
+            "\n".join(lines) + "\n", encoding="utf-8"
+        )
+        readme = root / "README.md"
+        if readme.exists():
+            text = readme.read_text(encoding="utf-8")
+            start = "<!-- MEASURED_RESULTS_START -->"
+            end = "<!-- MEASURED_RESULTS_END -->"
+            if start in text and end in text:
+                block = "\n".join(lines)
+                pre, rest = text.split(start, 1)
+                _, post = rest.split(end, 1)
+                readme.write_text(pre + start + "\n" + block + "\n" + end + post, encoding="utf-8")
 
     summary = {
         "final_model": final,

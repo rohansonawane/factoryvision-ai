@@ -1,0 +1,50 @@
+# First GPU run: one official MVTec category. Minutes-to-an-hour, not a full day.
+dataset_kind: mvtec
+train_mode: per_category
+image_size: 256
+data_root: data/mvtec_prepared
+artifacts_dir: artifacts/gpu
+models_dir: artifacts/gpu/models
+seed: 42
+device: cuda
+categories:
+  - metal_nut
+methods:
+  patchcore:
+    backbone: wide_resnet50_2
+    layers:
+      - layer2
+      - layer3
+    pca_dim: 0
+    n_neighbors: 9
+    batch_size: 8
+    coreset_sampling_ratio: 0.1
+    max_memory: 200000
+  padim:
+    backbone: resnet18
+    layers:
+      - layer1
+      - layer2
+      - layer3
+    pca_dim: 100
+    shrinkage: 0.01
+    batch_size: 8
+  autoencoder:
+    epochs: 120
+    batch_size: 16
+    lr: 0.0005
+    latent: 128
+    seed: 42
+final_selection:
+  quality_metric: test_image_auroc
+  latency_metric: p50_ms
+threshold:
+  split: val
+  image: max_f1_on_validation_precision_recall_curve
+  pixel: max_pixel_f1_on_validation
+benchmark:
+  repeats: 30
+  warmup: 3
+onnx:
+  export_autoencoder: true
+comparison_md: docs/GPU_MODEL_COMPARISON.md

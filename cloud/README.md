@@ -1,18 +1,15 @@
-# Cloud GPU training — do not run on the 16 GB MacBook. Do not create paid instances from this repo.
+# Cloud / workstation GPU training
 
-This folder is a **workstation playbook** for a licensed NVIDIA machine with enough disk for MVTec AD.
+Do **not** create paid cloud GPUs from the MacBook. Use your own NVIDIA machine (or a GPU you already pay for).
 
-## What was NOT done here
+Playbook: **[GPU_SETUP.md](../GPU_SETUP.md)** at the repo root.
 
-- No AWS/GCP/Azure GPU was provisioned.
-- No Hugging Face Jobs.
-- Anomalib CUDA configs under `configs/cuda/` were **not executed** on Apple Silicon.
+```bash
+git clone https://github.com/rohansonawane/factoryvision-ai.git
+cd factoryvision-ai
+make gpu-setup && make gpu-check
+make gpu-data CATEGORIES=metal_nut    # after reading MVTec's license
+bash cloud/run_gpu_training.sh configs/cuda/mvtec_single.yaml
+```
 
-## On a CUDA host
-
-1. Read MVTec license at https://www.mvtec.com/company/research/datasets/mvtec-ad
-2. Download MVTec AD yourself (not redistributed here).
-3. Install Anomalib in a CUDA PyTorch environment.
-4. Run `bash cloud/run_gpu_training.sh` after editing paths.
-
-Local smoke metrics in `artifacts/` are from a **generated 64×64 toy set**. They are not MVTec numbers.
+Local smoke metrics in `artifacts/` are from a **generated 64×64 toy set**. MVTec numbers belong in `artifacts/gpu/` after `make gpu-eval`.

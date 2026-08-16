@@ -18,7 +18,7 @@ Checksums and split listings are written to `data/toy/split_manifest.json` (giti
 
 Sample PNGs committed for documentation only live under `docs/assets/data_samples/` (tiny).
 
-## MVTec AD / MVTec AD 2 (not redistributed)
+## MVTec AD / MVTec AD 2 (download on the GPU machine only)
 
 | Field | Value |
 |---|---|
@@ -26,7 +26,7 @@ Sample PNGs committed for documentation only live under `docs/assets/data_sample
 | MVTec AD 2 | https://www.mvtec.com/company/research/datasets/mvtec-ad-2 |
 | License | MVTec research/academic terms — read on their site |
 | Redistribution | **Forbidden in this git repo** |
-| Download script | `scripts/download_data.py` documents URLs, requires `--i-understand-license`, **refuses** if free disk &lt; 8 GiB |
-| This machine | Full MVTec was **not** downloaded (size + disk policy) |
+| Download | `make gpu-data` on a licensed NVIDIA workstation (`GPU_SETUP.md`) |
+| This Mac | Full MVTec was **not** downloaded |
 
-Do not mix toy-set metrics with published MVTec leaderboard numbers.
+GPU metrics belong in `artifacts/gpu/` and `docs/GPU_MODEL_COMPARISON.md`. Do not mix them with toy-set numbers.

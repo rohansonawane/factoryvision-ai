@@ -5,48 +5,48 @@
       "batch": 1,
       "device": "cpu",
       "image_size": 64,
-      "mean_ms": 0.36277366840901476,
-      "model_bytes": 164231,
-      "p50_ms": 0.34152100852224976,
-      "p95_ms": 0.492200153530575,
+      "mean_ms": 0.49050833137395483,
+      "model_bytes": 630919,
+      "p50_ms": 0.4741875018225983,
+      "p95_ms": 0.5625480946036986,
       "repeats": 30
     },
     "padim": {
       "batch": 1,
       "device": "cpu",
       "image_size": 64,
-      "mean_ms": 0.5686137970769778,
-      "model_bytes": 53976,
-      "p50_ms": 0.5491249903570861,
-      "p95_ms": 0.6666376561042852,
+      "mean_ms": 0.5871443000311652,
+      "model_bytes": 104351,
+      "p50_ms": 0.5808124988107011,
+      "p95_ms": 0.673379501677118,
       "repeats": 30
     },
     "patchcore": {
       "batch": 1,
       "device": "cpu",
       "image_size": 64,
-      "mean_ms": 1.5028332990671818,
-      "model_bytes": 535070,
-      "p50_ms": 1.435124984709546,
-      "p95_ms": 1.827245506865438,
+      "mean_ms": 8.503384700937508,
+      "model_bytes": 3698880,
+      "p50_ms": 8.525917000952177,
+      "p95_ms": 8.663193750544451,
       "repeats": 30
     }
   },
   "onnx": {
     "attempted": true,
     "export": {
-      "bytes": 161454,
+      "bytes": 627570,
       "ok": true,
       "path": "artifacts/models/autoencoder.onnx"
     },
     "latency": {
-      "faster": "onnx",
+      "faster": "torch",
       "onnx_available": true,
-      "onnxruntime_cpu_ms": 0.1804,
-      "speedup_onnx_over_torch": 1.7525,
-      "torch_cpu_ms": 0.3162
+      "onnxruntime_cpu_ms": 0.3541,
+      "speedup_onnx_over_torch": 0.9814,
+      "torch_cpu_ms": 0.3475
     }
   },
-  "peak_rss_mb_process": 305.5,
+  "peak_rss_mb_process": 311.59,
   "peak_rss_note": "Process RSS after benchmark loop (not isolated per model)."
 }

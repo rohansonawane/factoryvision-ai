@@ -118,13 +118,19 @@ def generate(root: Path, seed: int = 42) -> dict:
     rng = _rng(seed)
     counts = {
         "metal_nut": {
-            "train_good": 32,
-            "val_good": 8,
-            "val_anom": 8,
-            "test_good": 12,
-            "test_anom": 12,
+            "train_good": 96,
+            "val_good": 16,
+            "val_anom": 16,
+            "test_good": 20,
+            "test_anom": 20,
         },
-        "cable": {"train_good": 24, "val_good": 6, "val_anom": 6, "test_good": 8, "test_anom": 8},
+        "cable": {
+            "train_good": 72,
+            "val_good": 12,
+            "val_anom": 12,
+            "test_good": 16,
+            "test_anom": 16,
+        },
     }
 
     def make_goods(fn, n):

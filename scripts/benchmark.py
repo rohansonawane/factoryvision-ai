@@ -14,8 +14,9 @@ import numpy as np
 from factoryvision.data.dataset import load_split
 from factoryvision.inference.export_onnx import benchmark_onnx_vs_torch, export_autoencoder_onnx
 from factoryvision.models.autoencoder import ConvAutoencoderDetector
+from factoryvision.models.paths import detector_path
 from factoryvision.models.registry import load_detector
-from factoryvision.utils.device import device_name
+from factoryvision.utils.device import apply_device_config, device_name
 from factoryvision.utils.io import load_json, load_yaml, save_json
 
 
@@ -30,6 +31,7 @@ def _peak_rss_mb() -> float:
 
 def benchmark(config_path: Path) -> dict:
     cfg = load_yaml(config_path)
+    apply_device_config(cfg)
     data_root = Path(cfg["data_root"])
     models_dir = Path(cfg["models_dir"])
     artifacts = Path(cfg["artifacts_dir"])
@@ -43,7 +45,7 @@ def benchmark(config_path: Path) -> dict:
 
     models = {}
     for name, meta in index["models"].items():
-        detector = load_detector(name, Path(meta["path"]))
+        detector = load_detector(name, detector_path(meta, primary))
         for _ in range(warmup):
             detector.predict(sample)
         times = []
@@ -52,6 +54,7 @@ def benchmark(config_path: Path) -> dict:
             detector.predict(sample)
             times.append((time.perf_counter() - t0) * 1000.0)
         arr = np.asarray(times, dtype=np.float64)
+        path = detector_path(meta, primary)
         models[name] = {
             "p50_ms": float(np.percentile(arr, 50)),
             "p95_ms": float(np.percentile(arr, 95)),
@@ -59,12 +62,14 @@ def benchmark(config_path: Path) -> dict:
             "repeats": repeats,
             "image_size": image_size,
             "batch": 1,
-            "model_bytes": int(meta["bytes"]),
+            "model_bytes": int(path.stat().st_size),
             "device": device_name(),
+            "category": primary,
         }
 
     onnx_info: dict = {"attempted": bool(cfg.get("onnx", {}).get("export_autoencoder", False))}
-    ae_path = Path(index["models"].get("autoencoder", {}).get("path", ""))
+    ae_meta = index["models"].get("autoencoder", {})
+    ae_path = detector_path(ae_meta, primary) if ae_meta else Path("")
     if onnx_info["attempted"] and ae_path.exists():
         ae = load_detector("autoencoder", ae_path)
         assert isinstance(ae, ConvAutoencoderDetector)
